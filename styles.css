@@ -1016,6 +1016,179 @@ p {
   height: 100%;
 }
 
+/* Architectural Flow, Decision Lists & Case Cards inside Tile Right Panel */
+.b-arch-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: rgb(var(--c-canvas));
+  border: 1px solid rgb(var(--c-line));
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.b-arch-node {
+  padding: 4px 8px;
+  border: 1px solid rgb(var(--c-line-strong));
+  color: rgb(var(--c-fg));
+  background: rgb(var(--c-subtle));
+}
+
+.b-arch-node.is-accent {
+  border-color: rgb(var(--c-accent));
+  color: rgb(var(--c-accent-strong));
+}
+
+.b-arch-arrow {
+  color: rgb(var(--c-fg-faint));
+  user-select: none;
+}
+
+.b-decision-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.b-decision-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--c-line));
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.b-decision-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.b-decision-key {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgb(var(--c-fg-faint));
+  padding-top: 2px;
+}
+
+.b-decision-val {
+  color: rgb(var(--c-fg-muted));
+}
+
+.b-decision-val strong {
+  color: rgb(var(--c-fg));
+  font-weight: 600;
+}
+
+.b-case-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.b-case-card {
+  padding: 14px 16px;
+  background: rgb(var(--c-canvas));
+  border: 1px solid rgb(var(--c-line));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.b-case-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.b-case-head strong {
+  font-size: 14px;
+  color: rgb(var(--c-fg));
+}
+
+.b-case-head span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgb(var(--c-accent-strong));
+}
+
+.b-case-card p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgb(var(--c-fg-muted));
+}
+
+.b-case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.b-case-tags li {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgb(var(--c-fg-faint));
+  padding: 2px 7px;
+  border: 1px solid rgb(var(--c-line));
+}
+
+/* Hero Focus Card Manifest Rows (replaces arbitrary % bars) */
+.b-spec-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.b-spec-row {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid rgb(var(--c-line));
+}
+
+.b-spec-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.b-spec-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--c-fg));
+}
+
+.b-spec-detail {
+  font-size: 12.5px;
+  color: rgb(var(--c-fg-muted));
+}
+
+.b-spec-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border: 1px solid rgb(var(--c-line));
+  color: rgb(var(--c-fg-muted));
+  white-space: nowrap;
+}
+
+.b-spec-pill.is-accent {
+  border-color: rgb(var(--c-accent));
+  background: rgb(var(--c-accent) / 0.12);
+  color: rgb(var(--c-accent-strong));
+  font-weight: 600;
+}
+
 /* ─── 4. INTERACTIVE ARCHITECTURE NOTES SWITCHER ──────────────────────────── */
 .b-api-grid {
   display: grid;
@@ -1532,6 +1705,17 @@ p {
   .b-spotlight-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+  .b-decision-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .b-spec-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .b-spec-detail {
+    grid-column: 1 / -1;
   }
   .b-api-panel-head {
     flex-direction: column;

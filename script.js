@@ -122,53 +122,49 @@
     });
   }
 
-  /* ── 4. HERO INTERACTIVE FOCUS CARD ────────────────────────────────────── */
+  /* ── 4. HERO INTERACTIVE ARCHITECTURE MANIFEST CARD ────────────────────── */
   const FOCUS_TABS = [
     {
       title: "AWS Identity & Cognito",
-      unit: "Post #01 focus · managed auth & least-privilege access",
-      ticks: ["0%", "25%", "50%", "75%", "100%"],
+      unit: "Post #01 · managed auth & least-privilege boundaries",
       rows: [
-        { name: "AWS Cognito", sub: "User Pools", val: "Post #01", pct: 96, accent: true },
-        { name: "IAM & Roles", sub: "least privilege", val: "Core", pct: 88 },
-        { name: "OAuth2 / JWT", sub: "token flow", val: "Active", pct: 82 },
-        { name: "API Auth", sub: "authorizers", val: "Active", pct: 76 }
+        { name: "AWS Cognito", detail: "User pools & hosted authentication", badge: "Post #01", accent: true },
+        { name: "OAuth2 / JWT", detail: "Stateless token verification at API edge", badge: "Pattern" },
+        { name: "IAM Roles", detail: "Scoped least-privilege service access", badge: "Core" },
+        { name: "Write-up", detail: "Published on LinkedIn (@iamjovani)", badge: "Live" }
       ],
       footnote: "Documenting real cloud identity and auth patterns on LinkedIn (@iamjovani)."
     },
     {
       title: "Cloud Architecture",
-      unit: "AWS certified · expanding into Microsoft Azure",
-      ticks: ["0%", "25%", "50%", "75%", "100%"],
+      unit: "AWS certified today · expanding into Microsoft Azure",
       rows: [
-        { name: "Security", sub: "IAM, Cognito", val: "Priority", pct: 95, accent: true },
-        { name: "Reliability", sub: "resilient design", val: "Core", pct: 86 },
-        { name: "Cost Clarity", sub: "right-sizing", val: "Core", pct: 80 },
-        { name: "Azure", sub: "multi-cloud", val: "Learning", pct: 55 }
+        { name: "AWS Cloud", detail: "Solutions Architect – Associate certified", badge: "Certified", accent: true },
+        { name: "Microsoft Azure", detail: "Mapping IAM, compute & identity patterns", badge: "Learning" },
+        { name: "Security First", detail: "Clear trust boundaries from day one", badge: "Principle" },
+        { name: "Cost Clarity", detail: "Managed services & right-sized defaults", badge: "Principle" }
       ],
       footnote: "Grounded in cloud architecture best practices across AWS and Azure."
     },
     {
-      title: "Full-Stack & AI Systems",
-      unit: "application code behind cloud architecture",
-      ticks: ["0%", "25%", "50%", "75%", "100%"],
+      title: "Engineering Stack",
+      unit: "Core go-to languages & frameworks behind the cloud builds",
       rows: [
-        { name: "Python & APIs", sub: "Flask, backend", val: "Primary", pct: 94, accent: true },
-        { name: "JavaScript", sub: "web & UI", val: "Core", pct: 88 },
-        { name: "Java & SQL", sub: "services, data", val: "Core", pct: 84 },
-        { name: "ML & AI", sub: "neural nets", val: "Applied", pct: 78 }
+        { name: "TypeScript & JS", detail: "Full-stack web apps & typed UI architecture", badge: "Primary", accent: true },
+        { name: "React", detail: "Component-driven interfaces & web apps", badge: "Primary" },
+        { name: "C#", detail: "Backend services, APIs & enterprise systems", badge: "Primary" },
+        { name: "SQL & Cloud", detail: "Relational data, AWS & Azure integration", badge: "Core" }
       ],
-      footnote: "Architecture backed by practical full-stack, database, and AI builds."
+      footnote: "Day-to-day builds centered on React, TypeScript, JavaScript, and C#."
     },
     {
-      title: "Credentials",
-      unit: "academic foundation & cloud certification",
-      ticks: ["BSc", "AWS", "MSc"],
+      title: "Verified Credentials",
+      unit: "Academic foundation & cloud certification",
       rows: [
-        { name: "AWS SAA", sub: "Amazon Web Services", val: "Certified", pct: 100, accent: true },
-        { name: "MSc CS", sub: "Univ. of East London", val: "Earned", pct: 100 },
-        { name: "BSc CS", sub: "UWI", val: "Earned", pct: 100 },
-        { name: "Azure", sub: "Microsoft Cloud", val: "Learning", pct: 45 }
+        { name: "AWS SAA", detail: "Amazon Web Services", badge: "Certified", accent: true },
+        { name: "MSc CS", detail: "University of East London", badge: "Earned" },
+        { name: "BSc CS", detail: "The University of the West Indies", badge: "Earned" },
+        { name: "Azure Track", detail: "Microsoft Cloud Architecture", badge: "In Progress" }
       ],
       footnote: "MSc & BSc in Computer Science, AWS Certified SAA, and learning Azure."
     }
@@ -183,40 +179,23 @@
     const rowsHtml = data.rows
       .map(function (r) {
         return (
-          '<div class="b-bench-row">' +
-          '<div class="b-bench-label"><strong>' + r.name + "</strong><span>" + r.sub + "</span></div>" +
-          '<div class="b-bench-track"><div class="b-bench-bar' +
-          (r.accent ? " is-accent" : "") +
-          '" style="width:' + r.pct + '%"></div></div>' +
-          '<div class="b-bench-val' + (r.accent ? " is-accent" : "") + '">' + r.val + "</div>" +
+          '<div class="b-spec-row">' +
+          '<div class="b-spec-name">' + r.name + "</div>" +
+          '<div class="b-spec-detail">' + r.detail + "</div>" +
+          '<span class="b-spec-pill' + (r.accent ? " is-accent" : "") + '">' + r.badge + "</span>" +
           "</div>"
         );
       })
       .join("");
 
-    const ticksHtml = data.ticks
-      .map(function (t) {
-        return "<span>" + t + "</span>";
-      })
-      .join("");
-
     benchBody.innerHTML =
       '<div class="b-bench-head"><h3>' + data.title + "</h3><p>" + data.unit + "</p></div>" +
-      '<div class="b-bench-rows">' + rowsHtml + "</div>" +
-      '<div class="b-bench-ticks">' + ticksHtml + "</div>" +
+      '<div class="b-spec-rows">' + rowsHtml + "</div>" +
       '<div class="b-bench-foot">' +
       "<p>" + data.footnote + "</p>" +
       '<div class="b-bench-actions">' +
-      '<button type="button" id="bench-replay">▶ replay</button>' +
       '<a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">read post #01 ↗</a>' +
       "</div></div>";
-
-    const replayBtn = document.getElementById("bench-replay");
-    if (replayBtn) {
-      replayBtn.addEventListener("click", function () {
-        renderBench(activeFocusIdx);
-      });
-    }
   }
 
   document.querySelectorAll("[data-bench]").forEach(function (btn) {

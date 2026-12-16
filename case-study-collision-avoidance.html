@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture Case Study: Neuroevolution Collision Avoidance — Jovani Samuels</title>
+  <meta name="description" content="Architectural breakdown of a 2019 vehicle collision avoidance simulation combining neural networks with genetic algorithms (neuroevolution), by Jovani Samuels.">
+  <meta name="author" content="Jovani Samuels">
+  <link rel="canonical" href="https://iamjovani.github.io/case-study-collision-avoidance.html">
+  <meta name="theme-color" content="#0D0A0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..100,400..900;1,75,800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="b-header">
+    <div class="b-container b-header-inner">
+      <div class="b-header-left">
+        <a class="b-brand" href="index.html" aria-label="Back to Jovani Samuels home">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+            <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+            <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+          </svg>
+          <span>iamjovani</span>
+        </a>
+
+        <nav class="b-nav" aria-label="Case study navigation">
+          <a href="index.html#journey">← Back to Portfolio</a>
+          <a href="#architecture">System Flow</a>
+          <a href="#tradeoffs">Trade-offs</a>
+          <a href="#cloud-scale">Cloud Evolution</a>
+        </nav>
+      </div>
+
+      <div class="b-header-right">
+        <button type="button" class="b-icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="b-btn b-btn-invert b-header-cta" href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+        <button type="button" class="b-mobile-btn" id="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div class="b-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="index.html">← Back to Portfolio</a>
+      <a href="#architecture">System Flow</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#cloud-scale">Cloud Evolution</a>
+      <a class="b-btn b-btn-accent" href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer">View Repositories ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="b-hero" style="padding:56px 0 64px">
+      <div class="b-container">
+        <div class="b-label" style="margin-bottom:14px">ARCHITECTURE CASE STUDY · 2019 · NEUROEVOLUTION</div>
+        <h1 class="b-display b-hero-title" style="max-width:860px">
+          Vehicle collision avoidance with <span class="b-hero-fast">neuroevolution</span>.
+        </h1>
+        <p class="b-hero-lead" style="max-width:680px">
+          An architectural study testing whether evolving neural network weights
+          with a genetic algorithm improves learning ability over a standard
+          neural network in a driver-assist collision avoidance simulation.
+        </p>
+
+        <div class="b-hero-ctas">
+          <a href="#architecture" class="b-btn b-btn-accent">Inspect system flow ↓</a>
+          <a href="index.html" class="b-btn b-btn-outline">← Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. SYSTEM ARCHITECTURE & LOOP -->
+    <section class="b-section" id="architecture">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Closed-loop architecture.</h2>
+          <p>
+            Instead of training on a static labeled driving dataset, each vehicle
+            agent acts as a lightweight neural policy evaluated directly inside
+            the simulation loop, with selection pressure driving weight updates.
+          </p>
+        </div>
+
+        <div class="b-arch-flow" style="padding:18px 20px;margin-bottom:32px;font-size:12px" aria-label="Neuroevolution closed loop">
+          <span class="b-arch-node">Distance Sensors</span>
+          <span class="b-arch-arrow">→</span>
+          <span class="b-arch-node is-accent">Feedforward Neural Net</span>
+          <span class="b-arch-arrow">→</span>
+          <span class="b-arch-node">Steering / Speed Action</span>
+          <span class="b-arch-arrow">→</span>
+          <span class="b-arch-node">Simulation Step</span>
+          <span class="b-arch-arrow">→</span>
+          <span class="b-arch-node">Fitness Scorer</span>
+          <span class="b-arch-arrow">→</span>
+          <span class="b-arch-node is-accent">Genetic Algorithm</span>
+          <span class="b-arch-arrow">↺</span>
+          <span class="b-arch-node">Next Generation</span>
+        </div>
+
+        <div class="b-ruled-grid">
+          <div class="b-ruled-cell">
+            <div class="b-label">01 · PERCEPTION INPUTS</div>
+            <ul>
+              <li><span class="b-ruled-name">Obstacle Raycasts</span><span class="b-ruled-desc">Continuous distance readings to track boundaries and nearby obstacles</span></li>
+              <li><span class="b-ruled-name">State Normalization</span><span class="b-ruled-desc">Bounded scalar inputs keep activation ranges stable across scenarios</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">02 · NEURAL POLICY</div>
+            <ul>
+              <li><span class="b-ruled-name">Compact Topology</span><span class="b-ruled-desc">Small feedforward network maps sensor state to steering and velocity outputs</span></li>
+              <li><span class="b-ruled-name">Genome Encoding</span><span class="b-ruled-desc">Flattened weight vectors allow direct crossover and mutation without backprop</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">03 · EVOLUTIONARY LOOP</div>
+            <ul>
+              <li><span class="b-ruled-name">Fitness Function</span><span class="b-ruled-desc">Scores survival distance and collision-free progress per episode</span></li>
+              <li><span class="b-ruled-name">Selection &amp; Mutation</span><span class="b-ruled-desc">Top performers seed the next generation while mutation preserves exploration</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ARCHITECTURAL TRADE-OFFS -->
+    <section class="b-section b-border-top" id="tradeoffs">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Design decisions &amp; trade-offs.</h2>
+          <p>
+            Why neuroevolution was chosen over supervised backpropagation for
+            this driver-assist experiment—and where its boundaries sit.
+          </p>
+        </div>
+
+        <div class="b-tile">
+          <div class="b-tile-right" style="background:rgb(var(--c-canvas))">
+            <div class="b-tile-right-head">
+              <h4>Why combine GA + Neural Net</h4>
+              <p>Architectural strengths in an unlabeled environment</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">No labels</span>
+                <span class="b-decision-val"><strong>No ground-truth steering dataset required</strong>—behavior emerges from collision-free survival.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Global search</span>
+                <span class="b-decision-val">Population-based search avoids getting stuck as easily as single-trajectory gradient updates.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Simple loop</span>
+                <span class="b-decision-val">Decouples the policy evaluator from the optimizer—any simulation metric can drive fitness.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-tile-right">
+            <div class="b-tile-right-head">
+              <h4>Constraints &amp; trade-offs</h4>
+              <p>Costs introduced by derivative-free evolution</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">Compute</span>
+                <span class="b-decision-val">Evaluating dozens or hundreds of agents per generation is compute-bound on a single machine.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Tuning</span>
+                <span class="b-decision-val">Mutation rate and fitness shaping strongly affect convergence speed and overfitting to one track.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Scale limit</span>
+                <span class="b-decision-val">Works well for compact control policies; large vision networks still favor gradient methods.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLOUD-ARCHITECT RETROSPECTIVE -->
+    <section class="b-spotlight dark" id="cloud-scale">
+      <div class="b-container b-spotlight-grid">
+        <div>
+          <div class="b-label">CLOUD ARCHITECT RETROSPECTIVE</div>
+          <h2 class="b-display">How I would scale this on the cloud today.</h2>
+          <p class="b-spotlight-lead">
+            In 2019, every generation ran sequentially on a local machine.
+            Because each agent’s simulation episode is independent, the
+            evaluation step maps cleanly to a stateless fan-out cloud workload.
+          </p>
+          <div class="b-spotlight-actions">
+            <a class="b-btn b-btn-accent" href="index.html#cognito">Read LinkedIn Post #01 →</a>
+            <a class="b-btn b-btn-outline" href="index.html">Back to portfolio</a>
+          </div>
+        </div>
+
+        <div class="b-spotlight-list">
+          <div class="b-spotlight-row">
+            <span class="b-mono">fan-out</span>
+            <p>Dispatch each generation’s genomes through a queue (AWS SQS or Azure Queue Storage) to stateless headless simulation workers.</p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">compute</span>
+            <p>Run parallel container jobs (AWS Batch / Fargate Spot or Azure Container Apps Jobs) so 100 agents evaluate in the time of 1.</p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">artifacts</span>
+            <p>Persist top-performing weight snapshots and fitness telemetry per generation in object storage (S3 / Azure Blob) for reproducible replay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-footer dark">
+    <div class="b-container">
+      <div class="b-footer-bottom" style="padding-top:0">
+        <span>© 2026 Jovani Samuels · Architecture Case Study</span>
+        <a class="b-accent-link" href="index.html">← iamjovani.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

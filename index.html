@@ -29,7 +29,7 @@
       { "@type": "CollegeOrUniversity", "name": "University of East London" },
       { "@type": "CollegeOrUniversity", "name": "The University of the West Indies" }
     ],
-    "knowsAbout": ["Cloud Architecture", "AWS", "AWS Cognito", "Azure", "Artificial Intelligence", "Full Stack Development", "Python", "Java", "JavaScript"],
+    "knowsAbout": ["Cloud Architecture", "AWS", "AWS Cognito", "Azure", "TypeScript", "JavaScript", "React", "C#", "SQL"],
     "sameAs": [
       "https://www.linkedin.com/in/iamjovani/",
       "https://github.com/iamjovani",
@@ -217,21 +217,32 @@
 
               <div class="b-tile-right">
                 <div class="b-tile-right-head">
-                  <h4>Identity architecture focus</h4>
-                  <p>Core building blocks covered in Post #01</p>
+                  <h4>Reference auth flow</h4>
+                  <p>Managed identity boundary covered in Post #01</p>
                 </div>
-                <div class="b-tile-bars">
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>User Pools &amp; Sign-in</span><strong>Managed</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:96%;background:#ff6ab5"></div></div>
+                <div class="b-arch-flow" aria-label="AWS Cognito authentication flow">
+                  <span class="b-arch-node">Client</span>
+                  <span class="b-arch-arrow">→</span>
+                  <span class="b-arch-node is-accent">Cognito User Pool</span>
+                  <span class="b-arch-arrow">→</span>
+                  <span class="b-arch-node">JWT (ID / Access)</span>
+                  <span class="b-arch-arrow">→</span>
+                  <span class="b-arch-node">API Authorizer</span>
+                  <span class="b-arch-arrow">→</span>
+                  <span class="b-arch-node">Scoped IAM</span>
+                </div>
+                <div class="b-decision-list">
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Problem</span>
+                    <span class="b-decision-val">Rolling custom password hashing, resets, and token rotation adds security risk early.</span>
                   </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>OAuth2 &amp; JWT Tokens</span><strong>Standardized</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:92%;background:#ff6ab5"></div></div>
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Decision</span>
+                    <span class="b-decision-val"><strong>Offload auth to Amazon Cognito</strong> and validate short-lived JWTs at the API edge.</span>
                   </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>IAM Least-Privilege Boundary</span><strong>Scoped</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:88%;background:#ff6ab5"></div></div>
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Trade-off</span>
+                    <span class="b-decision-val">Faster security posture vs. learning Cognito token claims and user-pool config limits.</span>
                   </div>
                 </div>
               </div>
@@ -259,21 +270,21 @@
 
               <div class="b-tile-right">
                 <div class="b-tile-right-head">
-                  <h4>Architecture priorities</h4>
-                  <p>Core design dimensions applied across cloud builds</p>
+                  <h4>Multi-cloud mental model</h4>
+                  <p>Translating core patterns from AWS into Azure</p>
                 </div>
-                <div class="b-tile-bars">
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>Security &amp; Identity</span><strong>First-class</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:95%;background:#6fc3ff"></div></div>
+                <div class="b-decision-list">
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Identity</span>
+                    <span class="b-decision-val"><strong>AWS Cognito &amp; IAM</strong> ↔ <strong>Microsoft Entra ID &amp; RBAC</strong> for least-privilege access.</span>
                   </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>Resilient Compute &amp; APIs</span><strong>Stateless</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:88%;background:#6fc3ff"></div></div>
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Reliability</span>
+                    <span class="b-decision-val">Stateless compute tiers, decoupled queues, and clear failure isolation boundaries.</span>
                   </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>Cost &amp; Operational Clarity</span><strong>Lean</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:84%;background:#6fc3ff"></div></div>
+                  <div class="b-decision-row">
+                    <span class="b-decision-key">Cost</span>
+                    <span class="b-decision-val">Managed services first, right-sized defaults, and observable spend before scaling.</span>
                   </div>
                 </div>
               </div>
@@ -295,28 +306,37 @@
                   </p>
                 </div>
                 <div class="b-tile-bottom">
-                  <div class="b-tile-cmd"><span>$</span> github.com/iamjovani · python · flask · ml</div>
+                  <div class="b-tile-cmd"><span>$</span> github.com/iamjovani · typescript · react · c#</div>
                   <a class="b-tile-link" href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer">See all repositories →</a>
                 </div>
               </div>
 
               <div class="b-tile-right">
                 <div class="b-tile-right-head">
-                  <h4>Featured repositories</h4>
+                  <h4>Selected case summaries</h4>
                   <p>Published code on GitHub (@iamjovani)</p>
                 </div>
-                <div class="b-tile-bars">
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>AI Vehicle Collision Avoidance</span><strong>Python · GA · NN</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:94%;background:#4ade80"></div></div>
+                <div class="b-case-stack">
+                  <div class="b-case-card">
+                    <div class="b-case-head">
+                      <strong>AI Vehicle Collision Avoidance</strong>
+                      <span>2019 · Case Study</span>
+                    </div>
+                    <p>Evaluated whether combining neural networks with genetic algorithms (neuroevolution) improves driver-assist collision avoidance over a standard neural net.</p>
+                    <ul class="b-case-tags">
+                      <li>Neuroevolution</li><li>Neural Networks</li><li>Genetic Algorithms</li>
+                    </ul>
+                    <a class="b-accent-link" href="case-study-collision-avoidance.html" style="margin-top:4px">Read architecture case study →</a>
                   </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>Computer Retail Store</span><strong>Python · Flask · SQL</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:90%;background:#4ade80"></div></div>
-                  </div>
-                  <div class="b-tile-metric">
-                    <div class="b-tile-metric-meta"><span>Cloud &amp; Automation Lab</span><strong>AWS · Azure · Full-Stack</strong></div>
-                    <div class="b-tile-track"><div class="b-tile-fill" style="width:86%;background:#4ade80"></div></div>
+                  <div class="b-case-card">
+                    <div class="b-case-head">
+                      <strong>Computer Retail Store</strong>
+                      <span>Full-Stack Web</span>
+                    </div>
+                    <p>End-to-end e-commerce catalog, shopping cart, and checkout workflow backed by a normalized relational database.</p>
+                    <ul class="b-case-tags">
+                      <li>Python</li><li>Flask</li><li>SQL</li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -347,18 +367,18 @@
           <div class="b-ruled-cell">
             <div class="b-label">LANGUAGES</div>
             <ul>
-              <li><span class="b-ruled-name">Python</span><span class="b-ruled-desc">Backend services, automation and machine learning</span></li>
-              <li><span class="b-ruled-name">JavaScript</span><span class="b-ruled-desc">Interactive web interfaces and full-stack applications</span></li>
-              <li><span class="b-ruled-name">Java &amp; PHP</span><span class="b-ruled-desc">Object-oriented systems and web backends</span></li>
+              <li><span class="b-ruled-name">TypeScript &amp; JavaScript</span><span class="b-ruled-desc">Primary stack for web apps, UI &amp; full-stack tooling</span></li>
+              <li><span class="b-ruled-name">C#</span><span class="b-ruled-desc">Backend services, APIs and cloud-backed systems</span></li>
+              <li><span class="b-ruled-name">SQL</span><span class="b-ruled-desc">Relational schemas, queries and data integrity</span></li>
             </ul>
           </div>
 
           <div class="b-ruled-cell">
-            <div class="b-label">FRAMEWORKS &amp; DATA</div>
+            <div class="b-label">FRAMEWORKS &amp; PRACTICE</div>
             <ul>
-              <li><span class="b-ruled-name">Flask</span><span class="b-ruled-desc">Clean Python web APIs and full-stack prototypes</span></li>
-              <li><span class="b-ruled-name">SQL &amp; Relational DBs</span><span class="b-ruled-desc">Structured schemas, transactions and data integrity</span></li>
-              <li><span class="b-ruled-name">Machine Learning</span><span class="b-ruled-desc">Neural networks and genetic algorithm simulations</span></li>
+              <li><span class="b-ruled-name">React</span><span class="b-ruled-desc">Component-driven web interfaces and client apps</span></li>
+              <li><span class="b-ruled-name">Cloud Integration</span><span class="b-ruled-desc">Connecting web &amp; C# backends to AWS and Azure</span></li>
+              <li><span class="b-ruled-name">AI &amp; Automation</span><span class="b-ruled-desc">Practical automation and AI-assisted workflows</span></li>
             </ul>
           </div>
 
