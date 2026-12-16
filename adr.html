@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture Decision Records (ADRs) | Jovani Samuels</title>
+  <meta name="description" content="Architecture Decision Records (ADRs) by Jovani Samuels covering AWS Cognito identity, Explainable AI SHAP surrogates, and neuroevolution systems.">
+  <meta name="author" content="Jovani Samuels">
+  <link rel="canonical" href="https://iamjovani.github.io/adr.html">
+  <meta name="theme-color" content="#0D0A0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..100,400..900;1,75,800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="b-header">
+    <div class="b-container b-header-inner">
+      <div class="b-header-left">
+        <a class="b-brand" href="index.html" aria-label="Jovani Samuels home">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+            <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+            <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+          </svg>
+          <span>iamjovani</span>
+        </a>
+
+        <nav class="b-nav" aria-label="Main navigation">
+          <a href="index.html">Portfolio</a>
+          <a href="adr.html" style="color:rgb(var(--c-fg))">ADRs</a>
+          <a href="index.html#stack">Stack &amp; Creds</a>
+          <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">LinkedIn Post #01</a>
+        </nav>
+      </div>
+
+      <div class="b-header-right">
+        <button type="button" class="b-icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="b-btn b-btn-invert b-header-cta" href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+
+        <button type="button" class="b-mobile-btn" id="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div class="b-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="index.html">Portfolio</a>
+      <a href="adr.html">ADRs</a>
+      <a href="index.html#stack">Stack &amp; Creds</a>
+      <a href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="b-hero" style="padding:56px 0 64px">
+      <div class="b-container">
+        <div class="b-label" style="margin-bottom:14px">ARCHITECTURE DECISION RECORDS · IAMJOVANI</div>
+        <h1 class="b-display b-hero-title" style="max-width:860px">
+          Architecture <span class="b-hero-fast" style="padding-right:0">decisions</span>, documented in public.
+        </h1>
+        <p class="b-hero-lead" style="max-width:680px">
+          Short ADR-style records capturing the problem, system flow, decision,
+          and trade-offs behind my cloud architecture journey and AI research builds.
+        </p>
+      </div>
+    </section>
+
+    <section class="b-section">
+      <div class="b-container">
+        <div class="b-table-wrap" style="margin-bottom:40px">
+          <table class="b-compare-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th class="is-highlight-col">Decision Record</th>
+                <th>Domain</th>
+                <th>Status</th>
+                <th>Read</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="b-mono">ADR-001</td>
+                <td class="is-highlight-col"><strong>Managed Authentication with Amazon Cognito</strong></td>
+                <td>AWS Identity</td>
+                <td><span class="b-status-pill b-status-live">Published</span></td>
+                <td><a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></td>
+              </tr>
+              <tr>
+                <td class="b-mono">ADR-002</td>
+                <td class="is-highlight-col"><strong>Fast SHAP Approximator with Gradient Boosting Surrogates</strong></td>
+                <td>Explainable AI (MSc)</td>
+                <td><span class="b-status-pill b-status-live">Published</span></td>
+                <td><a class="b-accent-link" href="case-study-xai-shap.html">Case Study →</a></td>
+              </tr>
+              <tr>
+                <td class="b-mono">ADR-003</td>
+                <td class="is-highlight-col"><strong>Neuroevolution for Vehicle Collision Avoidance</strong></td>
+                <td>AI Simulation (2019)</td>
+                <td><span class="b-status-pill b-status-live">Published</span></td>
+                <td><a class="b-accent-link" href="case-study-collision-avoidance.html">Case Study →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="b-case-stack">
+          <article class="b-case-card" style="padding:24px">
+            <div class="b-case-head">
+              <strong>ADR-001: Managed Authentication with Amazon Cognito</strong>
+              <span>AWS Identity · LinkedIn Post #01</span>
+            </div>
+            <p>Offloaded user sign-in, password management, and JWT token issuance to Amazon Cognito instead of building custom auth, paired with scoped IAM boundaries at the API edge.</p>
+            <a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read full post on LinkedIn ↗</a>
+          </article>
+
+          <article class="b-case-card" style="padding:24px">
+            <div class="b-case-head">
+              <strong>ADR-002: Fast SHAP Approximator with Gradient Boosting Surrogates</strong>
+              <span>MSc Research · Explainable AI</span>
+            </div>
+            <p>Split neural network explainability into an offline KernelSHAP reference pass and a LightGBM / Gradient Boosting surrogate ensemble, reducing inference-time explanation latency on credit-scoring models.</p>
+            <a class="b-accent-link" href="case-study-xai-shap.html">Read ADR-002 case study →</a>
+          </article>
+
+          <article class="b-case-card" style="padding:24px">
+            <div class="b-case-head">
+              <strong>ADR-003: Neuroevolution for Vehicle Collision Avoidance</strong>
+              <span>2019 · Neural Networks + Genetic Algorithms</span>
+            </div>
+            <p>Evaluated evolving neural network weights with genetic algorithms in a closed-loop driver-assist simulation, removing the need for labeled steering datasets while isolating compute trade-offs.</p>
+            <a class="b-accent-link" href="case-study-collision-avoidance.html">Read ADR-003 case study →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-footer dark">
+    <div class="b-container">
+      <div class="b-footer-bottom" style="padding-top:0">
+        <span>© 2026 Jovani Samuels · Architecture Decision Records</span>
+        <a class="b-accent-link" href="index.html">← iamjovani.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

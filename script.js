@@ -59,21 +59,21 @@
   /* ── 3. HERO SLAB SWITCHER & COPY BUTTON ───────────────────────────────── */
   const SLABS = {
     linkedin: {
-      cmd: "lnkd.in/p/emW2G92r  —  AWS Cognito Post #01",
+      cmd: "lnkd.in/p/emW2G92r · AWS Cognito Post #01",
       copy: "https://lnkd.in/p/emW2G92r",
       extLabel: "Open LinkedIn Post ↗",
       extHref: "https://lnkd.in/p/emW2G92r",
       external: true
     },
     github: {
-      cmd: "github.com/iamjovani  —  Projects & Code",
+      cmd: "github.com/iamjovani · Projects & Code",
       copy: "https://github.com/iamjovani",
       extLabel: "Open GitHub ↗",
       extHref: "https://github.com/iamjovani",
       external: true
     },
     email: {
-      cmd: "jovani.17@hotmail.com  —  Direct Contact",
+      cmd: "jovani.17@hotmail.com · Direct Contact",
       copy: "jovani.17@hotmail.com",
       extLabel: "Send email ↗",
       extHref: "mailto:jovani.17@hotmail.com",

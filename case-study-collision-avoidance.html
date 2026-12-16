@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture Case Study: Neuroevolution Collision Avoidance — Jovani Samuels</title>
+  <title>ADR-003: Neuroevolution Collision Avoidance | Jovani Samuels</title>
   <meta name="description" content="Architectural breakdown of a 2019 vehicle collision avoidance simulation combining neural networks with genetic algorithms (neuroevolution), by Jovani Samuels.">
   <meta name="author" content="Jovani Samuels">
   <link rel="canonical" href="https://iamjovani.github.io/case-study-collision-avoidance.html">
@@ -31,7 +31,7 @@
         </a>
 
         <nav class="b-nav" aria-label="Case study navigation">
-          <a href="index.html#journey">← Back to Portfolio</a>
+          <a href="adr.html">← All ADRs</a>
           <a href="#architecture">System Flow</a>
           <a href="#tradeoffs">Trade-offs</a>
           <a href="#cloud-scale">Cloud Evolution</a>
@@ -68,7 +68,7 @@
     <!-- HERO -->
     <section class="b-hero" style="padding:56px 0 64px">
       <div class="b-container">
-        <div class="b-label" style="margin-bottom:14px">ARCHITECTURE CASE STUDY · 2019 · NEUROEVOLUTION</div>
+        <div class="b-label" style="margin-bottom:14px">ADR-003 · 2019 · NEUROEVOLUTION</div>
         <h1 class="b-display b-hero-title" style="max-width:860px">
           Vehicle collision avoidance with <span class="b-hero-fast">neuroevolution</span>.
         </h1>
@@ -148,7 +148,7 @@
           <h2 class="b-display">Design decisions &amp; trade-offs.</h2>
           <p>
             Why neuroevolution was chosen over supervised backpropagation for
-            this driver-assist experiment—and where its boundaries sit.
+            this driver-assist experiment, and where its boundaries sit.
           </p>
         </div>
 
@@ -161,7 +161,7 @@
             <div class="b-decision-list">
               <div class="b-decision-row">
                 <span class="b-decision-key">No labels</span>
-                <span class="b-decision-val"><strong>No ground-truth steering dataset required</strong>—behavior emerges from collision-free survival.</span>
+                <span class="b-decision-val"><strong>No ground-truth steering dataset required.</strong> Behavior emerges from collision-free survival.</span>
               </div>
               <div class="b-decision-row">
                 <span class="b-decision-key">Global search</span>
@@ -169,7 +169,7 @@
               </div>
               <div class="b-decision-row">
                 <span class="b-decision-key">Simple loop</span>
-                <span class="b-decision-val">Decouples the policy evaluator from the optimizer—any simulation metric can drive fitness.</span>
+                <span class="b-decision-val">Decouples the policy evaluator from the optimizer so any simulation metric can drive fitness.</span>
               </div>
             </div>
           </div>

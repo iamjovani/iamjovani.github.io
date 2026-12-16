@@ -1054,8 +1054,8 @@ p {
 
 .b-decision-row {
   display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 12px;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
   padding-top: 12px;
   border-top: 1px solid rgb(var(--c-line));
   font-size: 13px;

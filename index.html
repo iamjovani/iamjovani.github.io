@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jovani Samuels — Cloud Architect &amp; Software Engineer</title>
+  <title>Jovani Samuels | Cloud Architect &amp; Software Engineer</title>
   <meta name="description" content="Portfolio of Jovani Samuels (iamjovani), Cloud Architect and software engineer in Kingston, Jamaica. Documenting a cloud architect journey starting with AWS Cognito on LinkedIn.">
   <meta name="author" content="Jovani Samuels">
   <link rel="canonical" href="https://iamjovani.github.io/">
@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Jovani Samuels — Cloud Architect">
+  <meta property="og:title" content="Jovani Samuels | Cloud Architect">
   <meta property="og:description" content="Cloud Architect and software engineer documenting a cloud architect journey, starting with AWS Cognito on LinkedIn.">
   <meta property="og:url" content="https://iamjovani.github.io/">
   <meta name="twitter:card" content="summary">
@@ -61,6 +61,7 @@
 
         <nav class="b-nav" aria-label="Main navigation">
           <a href="#journey">Journey</a>
+          <a href="adr.html">ADRs</a>
           <a href="#stack">Stack &amp; Creds</a>
           <a href="#cognito">LinkedIn Post #01</a>
         </nav>
@@ -85,6 +86,7 @@
 
     <div class="b-mobile-drawer" id="mobile-drawer" hidden>
       <a href="#journey">Journey</a>
+      <a href="adr.html">ADRs</a>
       <a href="#stack">Stack &amp; Creds</a>
       <a href="#cognito">LinkedIn Post #01</a>
       <a href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
@@ -112,17 +114,17 @@
           </h1>
 
           <p class="b-hero-lead">
-            Software engineer documenting my cloud architect journey in public—starting
+            Software engineer documenting my cloud architect journey in public, starting
             with my first LinkedIn post on
             <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-inline-link">AWS Cognito</a>,
-            expanding into Azure, and sharing the builds behind it.
+            expanding into Azure, and sharing ADR-style architecture notes.
           </p>
 
           <!-- Chamfered Dark Command / Handle Slab -->
           <div class="b-slab-wrap">
             <div class="b-slab cut-lg">
               <span class="b-slab-prompt">$</span>
-              <code id="hero-slab-code">lnkd.in/p/emW2G92r  —  AWS Cognito Post #01</code>
+              <code id="hero-slab-code">lnkd.in/p/emW2G92r · AWS Cognito Post #01</code>
               <button type="button" class="b-slab-copy" id="hero-slab-copy" aria-label="Copy link or email">Copy</button>
             </div>
 
@@ -140,8 +142,8 @@
             <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-accent">
               Read AWS Cognito post <span aria-hidden="true">→</span>
             </a>
-            <a href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-outline">
-              Explore GitHub
+            <a href="adr.html" class="b-btn b-btn-outline">
+              View ADRs
             </a>
           </div>
         </div>
@@ -194,7 +196,7 @@
           </aside>
 
           <div class="b-kit-stack">
-            <!-- Tile 1: Pink — LinkedIn Post #01 (AWS Cognito) -->
+            <!-- Tile 1: Pink - LinkedIn Post #01 (AWS Cognito) -->
             <article id="tile-cognito" class="b-tile" data-rail="cognito">
               <div class="b-tile-left" style="background:#ff6ab5">
                 <div class="b-tile-top">
@@ -248,7 +250,7 @@
               </div>
             </article>
 
-            <!-- Tile 2: Sky Blue — Cloud Architecture -->
+            <!-- Tile 2: Sky Blue - Cloud Architecture -->
             <article id="tile-cloud" class="b-tile" data-rail="cloud">
               <div class="b-tile-left" style="background:#6fc3ff">
                 <div class="b-tile-top">
@@ -258,7 +260,7 @@
                     <span>Replaces:</span> <s>Ad-hoc deployments</s> · <s>Single points of failure</s>
                   </div>
                   <p>
-                    Designing reliable, secure, cost-aware cloud systems—grounded
+                    Designing reliable, secure, cost-aware cloud systems, grounded
                     in AWS today and expanding into Microsoft Azure.
                   </p>
                 </div>
@@ -290,7 +292,7 @@
               </div>
             </article>
 
-            <!-- Tile 3: Green — Selected Projects -->
+            <!-- Tile 3: Green - Selected Projects -->
             <article id="tile-builds" class="b-tile" data-rail="builds">
               <div class="b-tile-left" style="background:#4ade80">
                 <div class="b-tile-top">
@@ -300,9 +302,9 @@
                     <span>Focus:</span> <s>Theory-only diagrams</s>
                   </div>
                   <p>
-                    Hands-on engineering across AI simulations and full-stack
-                    applications, including AI Vehicle Collision Avoidance and a
-                    Flask/SQL Computer Retail Store.
+                    Architectural case studies covering neuroevolution collision
+                    avoidance and a Gradient Boosting surrogate for fast neural
+                    network SHAP explanations.
                   </p>
                 </div>
                 <div class="b-tile-bottom">
@@ -330,13 +332,14 @@
                   </div>
                   <div class="b-case-card">
                     <div class="b-case-head">
-                      <strong>Computer Retail Store</strong>
-                      <span>Full-Stack Web</span>
+                      <strong>Fast SHAP Approximator (XAI)</strong>
+                      <span>MSc · Case Study</span>
                     </div>
-                    <p>End-to-end e-commerce catalog, shopping cart, and checkout workflow backed by a normalized relational database.</p>
+                    <p>Used a Gradient Boosting / LightGBM surrogate ensemble to approximate Shapley values for neural network credit-scoring decisions.</p>
                     <ul class="b-case-tags">
-                      <li>Python</li><li>Flask</li><li>SQL</li>
+                      <li>Gradient Boosting</li><li>SHAP</li><li>Explainable AI</li>
                     </ul>
+                    <a class="b-accent-link" href="case-study-xai-shap.html" style="margin-top:4px">Read architecture case study →</a>
                   </div>
                 </div>
               </div>
@@ -417,7 +420,7 @@
           <div class="b-label">CLOUD ARCHITECT JOURNEY · POST #01</div>
           <h2 class="b-display">Starting with identity: AWS Cognito.</h2>
           <p class="b-spotlight-lead">
-            I’m documenting my cloud architect journey publicly on LinkedIn—starting
+            I’m documenting my cloud architect journey publicly on LinkedIn, starting
             with my first post on using AWS Cognito for managed authentication
             and identity workflows.
           </p>
@@ -434,7 +437,7 @@
         <div class="b-spotlight-list">
           <div class="b-spotlight-row">
             <span class="b-mono">service</span>
-            <p>Amazon Cognito — managed user pools, sign-in flows, and JWT/OAuth2 access boundaries.</p>
+            <p>Amazon Cognito: managed user pools, sign-in flows, and JWT/OAuth2 access boundaries.</p>
           </div>
           <div class="b-spotlight-row">
             <span class="b-mono">why first</span>
@@ -474,9 +477,10 @@
 
         <div class="b-footer-col">
           <div class="b-label">JOURNEY</div>
-          <a href="#cognito">Post #01: AWS Cognito</a>
-          <a href="#journey">Cloud Focus</a>
-          <a href="#stack">Stack &amp; Creds</a>
+          <a href="adr.html">All ADRs</a>
+          <a href="#cognito">ADR-001: AWS Cognito</a>
+          <a href="case-study-xai-shap.html">ADR-002: Fast SHAP XAI</a>
+          <a href="case-study-collision-avoidance.html">ADR-003: Neuroevolution</a>
         </div>
 
         <div class="b-footer-col">
