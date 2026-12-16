@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jovani Samuels | Software Engineer in Kingston, Jamaica</title>
-  <meta name="description" content="Jovani Samuels is a software engineer and tech enthusiast in Kingston, Jamaica, building AI-powered applications and cloud systems. MSc Computer Science, AWS Certified Solutions Architect.">
+  <title>Jovani Samuels — Cloud Architect &amp; Software Engineer</title>
+  <meta name="description" content="Portfolio of Jovani Samuels (iamjovani), Cloud Architect and software engineer in Kingston, Jamaica. Documenting a cloud architect journey starting with AWS Cognito on LinkedIn.">
   <meta name="author" content="Jovani Samuels">
   <link rel="canonical" href="https://iamjovani.github.io/">
-  <meta name="theme-color" content="#EDF1F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E1828" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313203A'/%3E%3Ctext x='29' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='38' fill='%23EDF1F5'%3EJ%3C/text%3E%3Ccircle cx='46' cy='42' r='5' fill='%23E3A008'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0D0A0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Jovani Samuels | Software Engineer">
-  <meta property="og:description" content="Software engineer and tech enthusiast in Kingston, Jamaica. AI, cloud and full stack development.">
+  <meta property="og:title" content="Jovani Samuels — Cloud Architect">
+  <meta property="og:description" content="Cloud Architect and software engineer documenting a cloud architect journey, starting with AWS Cognito on LinkedIn.">
   <meta property="og:url" content="https://iamjovani.github.io/">
   <meta name="twitter:card" content="summary">
 
@@ -22,14 +21,15 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Jovani Samuels",
+    "alternateName": "iamjovani",
     "url": "https://iamjovani.github.io/",
-    "jobTitle": "Software Engineer",
+    "jobTitle": "Cloud Architect & Software Engineer",
     "address": { "@type": "PostalAddress", "addressLocality": "Kingston", "addressCountry": "JM" },
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "University of East London" },
       { "@type": "CollegeOrUniversity", "name": "The University of the West Indies" }
     ],
-    "knowsAbout": ["Artificial Intelligence", "Cloud Architecture", "AWS", "Full Stack Development", "Automation", "Python", "Java", "JavaScript"],
+    "knowsAbout": ["Cloud Architecture", "AWS", "AWS Cognito", "Azure", "Artificial Intelligence", "Full Stack Development", "Python", "Java", "JavaScript"],
     "sameAs": [
       "https://www.linkedin.com/in/iamjovani/",
       "https://github.com/iamjovani",
@@ -40,319 +40,452 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --paper: #EDF1F5;
-      --ink: #13203A;
-      --muted: #56627A;
-      --line: #CBD4E0;
-      --sea: #2C7DA0;
-      --sun: #E3A008;
-      --node: #13203A;
-      --link: 44,125,160;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #0E1828;
-        --ink: #E6ECF3;
-        --muted: #98A6BC;
-        --line: #22324A;
-        --sea: #5BB3D6;
-        --sun: #F2B42A;
-        --node: #C9D6E6;
-        --link: 91,179,214;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 1.0625rem/1.65 "Instrument Sans", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    a:focus-visible {
-      outline: 3px solid var(--sea);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 90vh;
-      display: flex;
-      align-items: flex-end;
-      padding-bottom: 12vh;
-      overflow: hidden;
-    }
-    #net {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 62%);
-              mask-image: linear-gradient(to right, transparent 12%, #000 62%);
-      animation: fade 1.6s ease-out both;
-    }
-    .hero .wrap { position: relative; width: 100%; pointer-events: none; }
-    .hero .wrap a { pointer-events: auto; }
-    .hero .wrap > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-    .hero .wrap > :nth-child(2) { animation-delay: .12s; }
-    .hero .wrap > :nth-child(3) { animation-delay: .24s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-    @keyframes fade { from { opacity: 0; } }
-
-    h1 {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 700;
-      font-size: clamp(3.2rem, 11vw, 7.5rem);
-      line-height: 0.92;
-      letter-spacing: -0.035em;
-      margin-bottom: 1.5rem;
-    }
-    h1 .dot { color: var(--sun); }
-    .lede {
-      max-width: 34ch;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color .2s, color .2s, border-color .2s;
-    }
-    .btn.primary { background: var(--ink); color: var(--paper); }
-    .btn:hover { background: var(--ink); color: var(--paper); }
-    .btn.primary:hover { background: var(--sea); border-color: var(--sea); color: var(--paper); }
-
-    /* Sections */
-    section.block { padding: 72px 0; border-top: 1px solid var(--line); }
-    h2 {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 500;
-      font-size: 1.75rem;
-      letter-spacing: -0.01em;
-      margin-bottom: 28px;
-    }
-    .facts { list-style: none; }
-    .facts li {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .facts strong { font-weight: 600; }
-    .facts span { color: var(--muted); text-align: right; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-    .tags li {
-      font-size: .85rem;
-      color: var(--muted);
-      padding: 4px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-    }
-    .stack { margin-top: 32px; }
-
-    .work { list-style: none; }
-    .work li { border-bottom: 1px solid var(--line); }
-    .work li:first-child { border-top: 1px solid var(--line); }
-    .work a {
-      display: block;
-      padding: 26px 0;
-      text-decoration: none;
-    }
-    .work h3 {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 500;
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-      transition: color .2s;
-    }
-    .work a:hover h3 { color: var(--sea); }
-    .work p { color: var(--muted); max-width: 58ch; margin-bottom: 14px; }
-    .more { margin-top: 36px; }
-
-    footer { padding: 72px 0 48px; border-top: 1px solid var(--line); }
-    footer p { color: var(--muted); }
-    footer .actions { margin: 20px 0 48px; }
-    .small { font-size: .875rem; }
-
-    @media (max-width: 560px) {
-      .facts li { flex-direction: column; gap: 2px; }
-      .facts span { text-align: left; }
-      #net {
-        -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 70%);
-                mask-image: linear-gradient(to bottom, #000 10%, transparent 70%);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..100,400..900;1,75,800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <canvas id="net" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <h1>Jovani Samuels<span class="dot">.</span></h1>
-      <p class="lede">Software engineer and tech enthusiast in Kingston, Jamaica. I build AI-powered applications and cloud systems, and I'm always learning something new.</p>
-      <ul class="actions">
-        <li><a class="btn primary" href="https://www.linkedin.com/in/iamjovani/">LinkedIn</a></li>
-        <li><a class="btn" href="https://github.com/iamjovani">GitHub</a></li>
-        <li><a class="btn" href="images/Updated-Resume.pdf">Resume</a></li>
-      </ul>
+  <!-- STICKY 65px HEADER -->
+  <header class="b-header">
+    <div class="b-container b-header-inner">
+      <div class="b-header-left">
+        <a class="b-brand" href="#top" aria-label="Jovani Samuels home">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+            <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+            <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+          </svg>
+          <span>iamjovani</span>
+        </a>
+
+        <nav class="b-nav" aria-label="Main navigation">
+          <a href="#journey">Journey</a>
+          <a href="#stack">Stack &amp; Creds</a>
+          <a href="#cognito">LinkedIn Post #01</a>
+        </nav>
+      </div>
+
+      <div class="b-header-right">
+        <button type="button" class="b-icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="b-btn b-btn-invert b-header-cta" href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+
+        <button type="button" class="b-mobile-btn" id="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div class="b-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#journey">Journey</a>
+      <a href="#stack">Stack &amp; Creds</a>
+      <a href="#cognito">LinkedIn Post #01</a>
+      <a href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+      <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read AWS Cognito Post →</a>
     </div>
   </header>
 
-  <main>
-    <section class="block">
-      <div class="wrap">
-        <h2>Highlights</h2>
-        <ul class="facts">
-          <li><strong>Master's in Computer Science</strong><span>University of East London</span></li>
-          <li><strong>AWS Certified Solutions Architect – Associate</strong><span>Amazon Web Services</span></li>
-          <li><strong>BSc in Computer Science</strong><span>The University of the West Indies</span></li>
-        </ul>
-        <ul class="tags stack" aria-label="Technologies">
-          <li>Python</li><li>Java</li><li>JavaScript</li><li>AWS</li>
-          <li>Flask</li><li>SQL</li><li>PHP</li><li>Machine learning</li>
-        </ul>
+  <main id="main">
+    <!-- 1. HERO SECTION -->
+    <section class="b-hero" id="top">
+      <svg class="b-hero-swirl" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <circle cx="480" cy="360" r="340" stroke="rgb(var(--c-accent))" stroke-width="36"></circle>
+        <circle cx="480" cy="360" r="245" stroke="rgb(var(--c-accent))" stroke-width="36"></circle>
+        <circle cx="480" cy="360" r="150" stroke="rgb(var(--c-accent))" stroke-width="36"></circle>
+      </svg>
+
+      <div class="b-container b-hero-grid">
+        <div class="b-hero-left">
+          <a class="b-release-link" href="#cognito">
+            <strong>Jovani Samuels</strong> · Cloud Architect · Kingston, JM <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="b-display b-hero-title">
+            Building <span class="b-hero-fast">resilient</span> cloud systems.
+          </h1>
+
+          <p class="b-hero-lead">
+            Software engineer documenting my cloud architect journey in public—starting
+            with my first LinkedIn post on
+            <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-inline-link">AWS Cognito</a>,
+            expanding into Azure, and sharing the builds behind it.
+          </p>
+
+          <!-- Chamfered Dark Command / Handle Slab -->
+          <div class="b-slab-wrap">
+            <div class="b-slab cut-lg">
+              <span class="b-slab-prompt">$</span>
+              <code id="hero-slab-code">lnkd.in/p/emW2G92r  —  AWS Cognito Post #01</code>
+              <button type="button" class="b-slab-copy" id="hero-slab-copy" aria-label="Copy link or email">Copy</button>
+            </div>
+
+            <div class="b-slab-sub">
+              <div class="b-seg" role="tablist" aria-label="Profile link">
+                <button type="button" role="tab" aria-selected="true" class="active" data-slab="linkedin">LinkedIn Post</button>
+                <button type="button" role="tab" aria-selected="false" data-slab="github">GitHub</button>
+                <button type="button" role="tab" aria-selected="false" data-slab="email">Email</button>
+              </div>
+              <a class="b-slab-ext" id="hero-slab-ext" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Open LinkedIn Post ↗</a>
+            </div>
+          </div>
+
+          <div class="b-hero-ctas">
+            <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-accent">
+              Read AWS Cognito post <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-outline">
+              Explore GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Peeking Monogram + Interactive Focus Card -->
+        <div class="b-hero-right">
+          <div class="b-peeking-mark" aria-hidden="true">
+            <svg width="132" height="104" viewBox="0 0 132 104" fill="none">
+              <polygon points="10,8 106,8 122,24 122,104 10,104" fill="rgb(var(--c-slab))" stroke="rgb(var(--c-line-strong))" stroke-width="2"/>
+              <text x="58" y="72" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="52" fill="rgb(var(--c-on-slab))">JS</text>
+              <rect x="94" y="58" width="12" height="12" fill="rgb(var(--c-accent))"/>
+            </svg>
+          </div>
+
+          <div class="b-bench-card">
+            <div class="b-bench-tabs" role="tablist" aria-label="Portfolio focus areas">
+              <button type="button" role="tab" aria-selected="true" class="active" data-bench="0">Cognito</button>
+              <button type="button" role="tab" aria-selected="false" data-bench="1">Cloud</button>
+              <button type="button" role="tab" aria-selected="false" data-bench="2">Systems</button>
+              <button type="button" role="tab" aria-selected="false" data-bench="3">Creds</button>
+            </div>
+            <div class="b-bench-body" id="bench-body"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="block">
-      <div class="wrap">
-        <h2>Selected projects</h2>
-        <ul class="work">
-          <li>
-            <a href="https://github.com/iamjovani?tab=repositories">
-              <h3>AI vehicle collision avoidance</h3>
-              <p>A simulation where cars learn to avoid collisions, using neural networks trained with a genetic algorithm.</p>
-              <ul class="tags"><li>Python</li><li>Neural networks</li><li>Genetic algorithms</li></ul>
+    <!-- 2. POP-COLOR SHOWCASE (3 Focused Tiles) -->
+    <section class="b-section" id="journey">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Cloud architect journey. Built in the open.</h2>
+          <p>
+            Hands-on architecture write-ups, cloud foundations across AWS and
+            Azure, and engineering builds published on LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div class="b-kit-grid">
+          <aside class="b-kit-rail" aria-label="Journey sections">
+            <a href="#tile-cognito" class="active" data-rail-link="cognito">
+              <span class="b-rail-swatch" style="background:#ff6ab5"></span>Cognito #01
             </a>
-          </li>
-          <li>
-            <a href="https://github.com/iamjovani?tab=repositories">
-              <h3>Computer retail store</h3>
-              <p>A full e-commerce site with product listings, cart and checkout, backed by a relational database.</p>
-              <ul class="tags"><li>Python</li><li>Flask</li><li>SQL</li></ul>
+            <a href="#tile-cloud" data-rail-link="cloud">
+              <span class="b-rail-swatch" style="background:#6fc3ff"></span>Cloud Arch
             </a>
-          </li>
-        </ul>
-        <p class="more"><a class="btn" href="https://github.com/iamjovani?tab=repositories">See all repositories</a></p>
+            <a href="#tile-builds" data-rail-link="builds">
+              <span class="b-rail-swatch" style="background:#4ade80"></span>Projects
+            </a>
+          </aside>
+
+          <div class="b-kit-stack">
+            <!-- Tile 1: Pink — LinkedIn Post #01 (AWS Cognito) -->
+            <article id="tile-cognito" class="b-tile" data-rail="cognito">
+              <div class="b-tile-left" style="background:#ff6ab5">
+                <div class="b-tile-top">
+                  <span class="b-tile-badge">LINKEDIN POST #01</span>
+                  <h3 class="b-display">AWS Cognito</h3>
+                  <div class="b-tile-replaces">
+                    <span>Replaces:</span> <s>Hand-rolled auth</s> · <s>Fragile token storage</s>
+                  </div>
+                  <p>
+                    The opening post in my cloud architect journey on LinkedIn:
+                    using Amazon Cognito to handle user pools, identity flows,
+                    and secure authentication on AWS.
+                  </p>
+                </div>
+                <div class="b-tile-bottom">
+                  <div class="b-tile-cmd"><span>$</span> lnkd.in/p/emW2G92r · aws-cognito</div>
+                  <a class="b-tile-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read AWS Cognito post on LinkedIn →</a>
+                </div>
+              </div>
+
+              <div class="b-tile-right">
+                <div class="b-tile-right-head">
+                  <h4>Identity architecture focus</h4>
+                  <p>Core building blocks covered in Post #01</p>
+                </div>
+                <div class="b-tile-bars">
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>User Pools &amp; Sign-in</span><strong>Managed</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:96%;background:#ff6ab5"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>OAuth2 &amp; JWT Tokens</span><strong>Standardized</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:92%;background:#ff6ab5"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>IAM Least-Privilege Boundary</span><strong>Scoped</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:88%;background:#ff6ab5"></div></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tile 2: Sky Blue — Cloud Architecture -->
+            <article id="tile-cloud" class="b-tile" data-rail="cloud">
+              <div class="b-tile-left" style="background:#6fc3ff">
+                <div class="b-tile-top">
+                  <span class="b-tile-badge">CLOUD ARCHITECT</span>
+                  <h3 class="b-display">Architecture</h3>
+                  <div class="b-tile-replaces">
+                    <span>Replaces:</span> <s>Ad-hoc deployments</s> · <s>Single points of failure</s>
+                  </div>
+                  <p>
+                    Designing reliable, secure, cost-aware cloud systems—grounded
+                    in AWS today and expanding into Microsoft Azure.
+                  </p>
+                </div>
+                <div class="b-tile-bottom">
+                  <div class="b-tile-cmd"><span>$</span> cloud-arch · aws (certified) · azure (learning)</div>
+                  <a class="b-tile-link" href="#stack">View stack &amp; credentials →</a>
+                </div>
+              </div>
+
+              <div class="b-tile-right">
+                <div class="b-tile-right-head">
+                  <h4>Architecture priorities</h4>
+                  <p>Core design dimensions applied across cloud builds</p>
+                </div>
+                <div class="b-tile-bars">
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>Security &amp; Identity</span><strong>First-class</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:95%;background:#6fc3ff"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>Resilient Compute &amp; APIs</span><strong>Stateless</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:88%;background:#6fc3ff"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>Cost &amp; Operational Clarity</span><strong>Lean</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:84%;background:#6fc3ff"></div></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tile 3: Green — Selected Projects -->
+            <article id="tile-builds" class="b-tile" data-rail="builds">
+              <div class="b-tile-left" style="background:#4ade80">
+                <div class="b-tile-top">
+                  <span class="b-tile-badge">SELECTED BUILDS</span>
+                  <h3 class="b-display">Projects</h3>
+                  <div class="b-tile-replaces">
+                    <span>Focus:</span> <s>Theory-only diagrams</s>
+                  </div>
+                  <p>
+                    Hands-on engineering across AI simulations and full-stack
+                    applications, including AI Vehicle Collision Avoidance and a
+                    Flask/SQL Computer Retail Store.
+                  </p>
+                </div>
+                <div class="b-tile-bottom">
+                  <div class="b-tile-cmd"><span>$</span> github.com/iamjovani · python · flask · ml</div>
+                  <a class="b-tile-link" href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer">See all repositories →</a>
+                </div>
+              </div>
+
+              <div class="b-tile-right">
+                <div class="b-tile-right-head">
+                  <h4>Featured repositories</h4>
+                  <p>Published code on GitHub (@iamjovani)</p>
+                </div>
+                <div class="b-tile-bars">
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>AI Vehicle Collision Avoidance</span><strong>Python · GA · NN</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:94%;background:#4ade80"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>Computer Retail Store</span><strong>Python · Flask · SQL</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:90%;background:#4ade80"></div></div>
+                  </div>
+                  <div class="b-tile-metric">
+                    <div class="b-tile-metric-meta"><span>Cloud &amp; Automation Lab</span><strong>AWS · Azure · Full-Stack</strong></div>
+                    <div class="b-tile-track"><div class="b-tile-fill" style="width:86%;background:#4ade80"></div></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RULED 3x2 HAIRLINE GRID (Stack + Credentials) -->
+    <section class="b-section b-border-top" id="stack">
+      <div class="b-container">
+        <div class="b-section-row-head">
+          <h2 class="b-display">Stack &amp; credentials.</h2>
+          <a class="b-btn b-btn-outline" href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Open Resume (PDF) →</a>
+        </div>
+
+        <div class="b-ruled-grid">
+          <div class="b-ruled-cell">
+            <div class="b-label">CLOUD &amp; IDENTITY</div>
+            <ul>
+              <li><span class="b-ruled-name">Amazon Cognito</span><span class="b-ruled-desc">User pools, OAuth2/JWT flows &amp; managed authentication</span></li>
+              <li><span class="b-ruled-name">AWS Core &amp; IAM</span><span class="b-ruled-desc">Least-privilege access, compute, networking &amp; storage</span></li>
+              <li><span class="b-ruled-name">Microsoft Azure</span><span class="b-ruled-desc">Actively expanding multi-cloud architecture skills</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">LANGUAGES</div>
+            <ul>
+              <li><span class="b-ruled-name">Python</span><span class="b-ruled-desc">Backend services, automation and machine learning</span></li>
+              <li><span class="b-ruled-name">JavaScript</span><span class="b-ruled-desc">Interactive web interfaces and full-stack applications</span></li>
+              <li><span class="b-ruled-name">Java &amp; PHP</span><span class="b-ruled-desc">Object-oriented systems and web backends</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">FRAMEWORKS &amp; DATA</div>
+            <ul>
+              <li><span class="b-ruled-name">Flask</span><span class="b-ruled-desc">Clean Python web APIs and full-stack prototypes</span></li>
+              <li><span class="b-ruled-name">SQL &amp; Relational DBs</span><span class="b-ruled-desc">Structured schemas, transactions and data integrity</span></li>
+              <li><span class="b-ruled-name">Machine Learning</span><span class="b-ruled-desc">Neural networks and genetic algorithm simulations</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">EDUCATION</div>
+            <ul>
+              <li><span class="b-ruled-name">MSc Computer Science</span><span class="b-ruled-desc">University of East London</span></li>
+              <li><span class="b-ruled-name">BSc Computer Science</span><span class="b-ruled-desc">The University of the West Indies</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">CERTIFICATIONS</div>
+            <ul>
+              <li><span class="b-ruled-name">AWS Solutions Architect – Associate</span><span class="b-ruled-desc">Amazon Web Services · Certified</span></li>
+              <li><span class="b-ruled-name">Microsoft Azure</span><span class="b-ruled-desc">Multi-cloud track · In progress</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">PROFILES</div>
+            <ul>
+              <li><span class="b-ruled-name"><a href="https://www.linkedin.com/in/iamjovani/" target="_blank" rel="noopener noreferrer">LinkedIn (@iamjovani) ↗</a></span><span class="b-ruled-desc">Cloud architect journey posts &amp; updates</span></li>
+              <li><span class="b-ruled-name"><a href="https://github.com/iamjovani" target="_blank" rel="noopener noreferrer">GitHub (@iamjovani) ↗</a></span><span class="b-ruled-desc">Open repositories and code builds</span></li>
+              <li><span class="b-ruled-name"><a href="https://codepen.io/iamjovani" target="_blank" rel="noopener noreferrer">CodePen (@iamjovani) ↗</a></span><span class="b-ruled-desc">Front-end studies and experiments</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DARK LINKEDIN SPOTLIGHT (AWS COGNITO POST #01) -->
+    <section class="b-spotlight dark" id="cognito">
+      <div class="b-container b-spotlight-grid">
+        <div>
+          <div class="b-label">CLOUD ARCHITECT JOURNEY · POST #01</div>
+          <h2 class="b-display">Starting with identity: AWS Cognito.</h2>
+          <p class="b-spotlight-lead">
+            I’m documenting my cloud architect journey publicly on LinkedIn—starting
+            with my first post on using AWS Cognito for managed authentication
+            and identity workflows.
+          </p>
+          <div class="b-spotlight-actions">
+            <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">
+              Read Post #01 on LinkedIn <span aria-hidden="true">→</span>
+            </a>
+            <a class="b-btn b-btn-outline" href="mailto:jovani.17@hotmail.com">
+              Email me
+            </a>
+          </div>
+        </div>
+
+        <div class="b-spotlight-list">
+          <div class="b-spotlight-row">
+            <span class="b-mono">service</span>
+            <p>Amazon Cognito — managed user pools, sign-in flows, and JWT/OAuth2 access boundaries.</p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">why first</span>
+            <p>Identity is the front door of every cloud workload. Getting auth right early prevents security debt later.</p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">follow</span>
+            <p>Connect at <strong>linkedin.com/in/iamjovani</strong> as I publish more notes across AWS and Azure.</p>
+          </div>
+          <a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">
+            Open lnkd.in/p/emW2G92r →
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <h2>Get in touch</h2>
-      <p>Open to new opportunities, collaborations and good conversations about tech.</p>
-      <ul class="actions">
-        <li><a class="btn primary" href="mailto:jovani.17@hotmail.com">Email me</a></li>
-        <li><a class="btn" href="https://www.linkedin.com/in/iamjovani/">LinkedIn</a></li>
-        <li><a class="btn" href="https://github.com/iamjovani">GitHub</a></li>
-        <li><a class="btn" href="https://codepen.io/iamjovani">CodePen</a></li>
-      </ul>
-      <p class="small">© 2026 Jovani Samuels</p>
+  <!-- FOOTER -->
+  <footer class="b-footer dark">
+    <div class="b-container">
+      <div class="b-footer-grid">
+        <div class="b-footer-brand">
+          <a class="b-brand" href="#top">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+              <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+              <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+            </svg>
+            <span>iamjovani</span>
+          </a>
+          <p>
+            Jovani Samuels · Cloud Architect.<br>
+            Kingston, Jamaica.
+          </p>
+          <a class="b-footer-mail" href="mailto:jovani.17@hotmail.com">jovani.17@hotmail.com ↗</a>
+        </div>
+
+        <div class="b-footer-col">
+          <div class="b-label">JOURNEY</div>
+          <a href="#cognito">Post #01: AWS Cognito</a>
+          <a href="#journey">Cloud Focus</a>
+          <a href="#stack">Stack &amp; Creds</a>
+        </div>
+
+        <div class="b-footer-col">
+          <div class="b-label">WORK</div>
+          <a href="https://github.com/iamjovani?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub Repositories</a>
+          <a href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+        </div>
+
+        <div class="b-footer-col">
+          <div class="b-label">CONNECT</div>
+          <a href="https://www.linkedin.com/in/iamjovani/" target="_blank" rel="noopener noreferrer">LinkedIn (@iamjovani)</a>
+          <a href="https://www.linkedin.com/in/iamjovani/recent-activity/all/" target="_blank" rel="noopener noreferrer">LinkedIn Posts</a>
+          <a href="https://codepen.io/iamjovani" target="_blank" rel="noopener noreferrer">CodePen</a>
+        </div>
+
+        <div class="b-footer-col">
+          <div class="b-label">CONTACT</div>
+          <a href="mailto:jovani.17@hotmail.com">Email Jovani</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+
+      <div class="b-footer-bottom">
+        <span>© 2026 Jovani Samuels · Built for GitHub Pages</span>
+        <span class="b-mono">iamjovani.github.io</span>
+      </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const c = document.getElementById('net');
-      const hero = c.parentElement;
-      const ctx = c.getContext('2d');
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const scheme = window.matchMedia('(prefers-color-scheme: dark)');
-      let w, h, pts = [], col = {}, mouse = null;
-
-      function colors() {
-        const s = getComputedStyle(document.documentElement);
-        col = {
-          node: s.getPropertyValue('--node').trim(),
-          sun: s.getPropertyValue('--sun').trim(),
-          link: s.getPropertyValue('--link').trim()
-        };
-      }
-
-      function init() {
-        const r = window.devicePixelRatio || 1;
-        w = c.clientWidth; h = c.clientHeight;
-        c.width = w * r; c.height = h * r;
-        ctx.setTransform(r, 0, 0, r, 0, 0);
-        const n = Math.round(Math.min(75, (w * h) / 13000));
-        pts = Array.from({ length: n }, () => ({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25
-        }));
-      }
-
-      function line(a, b, alpha, color) {
-        ctx.strokeStyle = color.replace('A', alpha);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        ctx.lineWidth = 1;
-        const linkCol = `rgba(${col.link},A)`;
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          if (!motion.matches) {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < 0 || p.x > w) p.vx *= -1;
-            if (p.y < 0 || p.y > h) p.vy *= -1;
-          }
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < 130) line(p, q, (1 - d / 130) * 0.45, linkCol);
-          }
-          if (mouse) {
-            const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-            if (d < 170) {
-              ctx.globalAlpha = (1 - d / 170) * 0.9;
-              ctx.strokeStyle = col.sun;
-              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-              ctx.globalAlpha = 1;
-            }
-          }
-        }
-        pts.forEach((p, i) => {
-          const accent = i % 9 === 0;
-          ctx.fillStyle = accent ? col.sun : col.node;
-          ctx.beginPath(); ctx.arc(p.x, p.y, accent ? 3.2 : 1.8, 0, Math.PI * 2); ctx.fill();
-        });
-        if (!motion.matches) requestAnimationFrame(draw);
-      }
-
-      hero.addEventListener('pointermove', e => {
-        const r = c.getBoundingClientRect();
-        mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-        if (motion.matches) draw();
-      });
-      hero.addEventListener('pointerleave', () => { mouse = null; if (motion.matches) draw(); });
-      window.addEventListener('resize', () => { init(); if (motion.matches) draw(); });
-      scheme.addEventListener('change', () => { colors(); if (motion.matches) draw(); });
-
-      colors(); init(); draw();
-    })();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
