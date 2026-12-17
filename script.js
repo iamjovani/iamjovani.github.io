@@ -1,17 +1,19 @@
 (function () {
   "use strict";
 
-  /* ── 1. THEME TOGGLE (DARK DEFAULT, PERSISTED) ─────────────────────────── */
+  /* ── 1. THEME TOGGLE (RESPECTS SYSTEM LIGHT PREF, PERSISTED) ───────────── */
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
   const sunIcon = document.getElementById("icon-sun");
   const moonIcon = document.getElementById("icon-moon");
+  const themeLabel = document.getElementById("theme-label");
 
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
     const isDark = mode === "dark";
     if (sunIcon) sunIcon.style.display = isDark ? "block" : "none";
     if (moonIcon) moonIcon.style.display = isDark ? "none" : "block";
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
     if (themeBtn) {
       const label = "Switch to " + (isDark ? "light" : "dark") + " mode";
       themeBtn.setAttribute("aria-label", label);
@@ -19,10 +21,16 @@
     }
   }
 
-  let savedTheme = "dark";
+  let savedTheme = null;
   try {
-    savedTheme = localStorage.getItem("iamjovani-theme") || "dark";
+    savedTheme = localStorage.getItem("iamjovani-theme");
   } catch (_) {}
+  if (!savedTheme) {
+    const prefersLight =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: light)").matches;
+    savedTheme = prefersLight ? "light" : "dark";
+  }
   applyTheme(savedTheme);
 
   if (themeBtn) {
@@ -194,7 +202,7 @@
       '<div class="b-bench-foot">' +
       "<p>" + data.footnote + "</p>" +
       '<div class="b-bench-actions">' +
-      '<a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">read post #01 ↗</a>' +
+      '<a href="adr-001-cognito-auth.html">read ADR-001 →</a>' +
       "</div></div>";
   }
 

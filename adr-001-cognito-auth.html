@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-001: Mobile Sign-In with Amazon Cognito (OAuth 2.0 + PKCE) | Jovani Samuels</title>
+  <meta name="description" content="Long-form Cloud Architecture Decision Record (ADR-001) on designing iOS/Android Apple and Google sign-in with Amazon Cognito, OAuth 2.0 + PKCE, and an API-owned session boundary.">
+  <meta name="author" content="Jovani Samuels">
+  <link rel="canonical" href="https://iamjovani.github.io/adr-001-cognito-auth.html">
+  <meta name="theme-color" content="#0D0A0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ADR-001: Mobile Sign-In with Amazon Cognito (OAuth 2.0 + PKCE)">
+  <meta property="og:description" content="Separating third-party identity federation (Apple/Google via Cognito) from application sessions and onboarding gates.">
+  <meta property="og:url" content="https://iamjovani.github.io/adr-001-cognito-auth.html">
+  <meta property="og:image" content="https://iamjovani.github.io/images/adr/adr-001-signin-flow.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..100,400..900;1,75,800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="b-header">
+    <div class="b-container b-header-inner">
+      <div class="b-header-left">
+        <a class="b-brand" href="index.html" aria-label="Back to Jovani Samuels home">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+            <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+            <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+          </svg>
+          <span>iamjovani</span>
+        </a>
+
+        <nav class="b-nav" aria-label="ADR navigation">
+          <a href="adr.html">← All ADRs</a>
+          <a href="#diagram">Diagram</a>
+          <a href="#decision">Decision</a>
+          <a href="#tradeoffs">Trade-offs</a>
+          <a href="#security">Security</a>
+        </nav>
+      </div>
+
+      <div class="b-header-right">
+        <button type="button" class="b-icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+
+        <a class="b-btn b-btn-invert b-header-cta" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+        <button type="button" class="b-mobile-btn" id="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div class="b-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="adr.html">← All ADRs</a>
+      <a href="#diagram">Diagram</a>
+      <a href="#decision">Decision</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#security">Security</a>
+      <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Discuss on LinkedIn ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="b-hero" style="padding:56px 0 64px">
+      <div class="b-container">
+        <div class="b-label" style="margin-bottom:14px">ADR-001 · CLOUD IDENTITY · AWS COGNITO · MOBILE AUTH</div>
+        <h1 class="b-display b-hero-title" style="max-width:920px">
+          Mobile sign-in with <span class="b-hero-fast">Amazon Cognito</span> and an API session boundary.
+        </h1>
+        <p class="b-hero-lead" style="max-width:720px">
+          How to support Sign in with Apple and Sign in with Google across iOS and
+          Android using Amazon Cognito (OAuth 2.0 + PKCE) while keeping application
+          sessions, member records, and onboarding gates owned by the Backend API.
+        </p>
+
+        <div class="b-hero-ctas">
+          <a href="#diagram" class="b-btn b-btn-accent">View architecture diagram ↓</a>
+          <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-outline">Syndicated LinkedIn post ↗</a>
+        </div>
+
+        <div class="b-adr-meta" aria-label="ADR metadata">
+          <div class="b-adr-meta-item">
+            <span>Record ID</span>
+            <strong>ADR-001</strong>
+          </div>
+          <div class="b-adr-meta-item">
+            <span>Status</span>
+            <strong>Accepted · Published</strong>
+          </div>
+          <div class="b-adr-meta-item">
+            <span>Primary Cloud</span>
+            <strong>AWS (Amazon Cognito)</strong>
+          </div>
+          <div class="b-adr-meta-item">
+            <span>Protocol</span>
+            <strong>OAuth 2.0 + PKCE · OIDC</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. CONTEXT & ARCHITECTURE DIAGRAM -->
+    <section class="b-section" id="diagram">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Context &amp; sign-in flow.</h2>
+          <p>
+            Mobile apps supporting both Apple and Google sign-in quickly accumulate
+            provider-specific OAuth edge cases, token refresh logic, and incomplete
+            user profiles. The goal was a clean trust boundary that keeps third-party
+            identity complexity out of the application core.
+          </p>
+        </div>
+
+        <figure class="b-diagram-figure">
+          <div class="b-diagram-stage">
+            <img src="images/adr/adr-001-signin-flow.png" alt="Architecture diagram showing iOS and Android mobile app signing in via Amazon Cognito Hosted UI with OAuth 2.0 + PKCE, federating with Apple and Google, exchanging the Cognito ID token at the Backend API for an app session token, and gating incomplete profiles before sign-in completes.">
+          </div>
+          <figcaption class="b-diagram-caption">
+            <span>Figure 1. End-to-end member sign-in flow: Amazon Cognito (OAuth 2.0 + PKCE) paired with an API-issued app session and profile completion gate.</span>
+            <a class="b-accent-link" href="images/adr/adr-001-signin-flow.png" target="_blank" rel="noopener noreferrer">Open full-size PNG ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="b-prose">
+          <div class="b-callout">
+            <div class="b-label">CORE ARCHITECTURAL PRINCIPLE</div>
+            <p>
+              <strong>Cognito handles Apple and Google. The API issues the app's own session.</strong>
+              Separating external identity verification from internal session management keeps
+              downstream authorization clean, testable, and portable across cloud providers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STEP-BY-STEP ARCHITECTURAL DECISION -->
+    <section class="b-section b-border-top" id="decision">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">The architectural decision.</h2>
+          <p>
+            Rather than wiring Apple and Google OAuth directly into the backend or
+            coupling every microservice to Cognito JWT claims, the flow is split into
+            three explicit boundaries.
+          </p>
+        </div>
+
+        <div class="b-ruled-grid">
+          <div class="b-ruled-cell">
+            <div class="b-label">01 · FEDERATION EDGE</div>
+            <ul>
+              <li><span class="b-ruled-name">OAuth 2.0 + PKCE</span><span class="b-ruled-desc">Mobile clients (iOS and Android) are public clients that cannot safely store static client secrets. PKCE binds the authorization code to the requesting device.</span></li>
+              <li><span class="b-ruled-name">Cognito Hosted Sign-In</span><span class="b-ruled-desc">Centralizes Sign in with Apple and Sign in with Google approvals inside AWS Cloud and returns a verified OIDC ID token from the Cognito User Pool.</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">02 · SESSION BOUNDARY</div>
+            <ul>
+              <li><span class="b-ruled-name">ID Token Exchange</span><span class="b-ruled-desc">The Backend API verifies the Cognito ID token signature and claims once, then looks up or provisions the member record in the application database.</span></li>
+              <li><span class="b-ruled-name">App Session Token</span><span class="b-ruled-desc">The API mints its own session token for ongoing requests, keeping domain roles, revocation, and audit trails under direct application control.</span></li>
+            </ul>
+          </div>
+
+          <div class="b-ruled-cell">
+            <div class="b-label">03 · ONBOARDING GATE</div>
+            <ul>
+              <li><span class="b-ruled-name">Profile Complete Check</span><span class="b-ruled-desc">New Apple and Google members often lack domain-required fields (such as phone or account preferences) on first sign-in.</span></li>
+              <li><span class="b-ruled-name">Locked Core Features</span><span class="b-ruled-desc">If <code>Profile complete?</code> is false, users route to <code>Complete profile</code> while core API routes enforce the gate until required details are saved.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ALTERNATIVES CONSIDERED & TRADE-OFFS -->
+    <section class="b-section b-border-top" id="tradeoffs">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Alternatives &amp; trade-offs.</h2>
+          <p>
+            I looked at wiring Apple and Google OAuth directly into the backend and
+            passing Cognito tokens through every API route before settling on this split.
+          </p>
+        </div>
+
+        <div class="b-tile">
+          <div class="b-tile-right" style="background:rgb(var(--c-canvas))">
+            <div class="b-tile-right-head">
+              <h4>Why I went with this</h4>
+              <p>Over direct OAuth or Cognito-only sessions</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">Single IdP</span>
+                <span class="b-decision-val"><strong>One OIDC contract in the API.</strong> I did not want to maintain separate Apple private-key rotation and Google OAuth logic in backend code.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Portability</span>
+                <span class="b-decision-val">Issuing my own app session token means moving to Microsoft Entra External ID or Auth0 later only changes the token-exchange adapter.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Clean State</span>
+                <span class="b-decision-val">Keeping onboarding status in my database next to member records avoids stuffing business flags into Cognito custom attributes.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-tile-right">
+            <div class="b-tile-right-head">
+              <h4>Trade-offs I accepted</h4>
+              <p>What this split puts on my side of the boundary</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">Two tokens</span>
+                <span class="b-decision-val">I have to keep the boundary clear: Cognito ID tokens are only exchanged at sign-in, while my API owns app session expiry and refresh.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Hosted UI</span>
+                <span class="b-decision-val">Cognito Hosted UI gives me less pixel control than fully native sign-in screens, which I accepted for faster, safer OAuth compliance.</span>
+              </div>
+              <div class="b-decision-row">
+                <span class="b-decision-key">Account link</span>
+                <span class="b-decision-val">Because of Apple's private relay email, I match members on stable provider subject IDs rather than assuming email is permanent or unique.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECURITY & WELL-ARCHITECTED CHECKLIST -->
+    <section class="b-section b-border-top" id="security">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">How I hardened it.</h2>
+          <p>
+            The controls I put in place around this flow to keep it production-ready
+            under AWS Well-Architected Security principles.
+          </p>
+        </div>
+
+        <ul class="b-checklist">
+          <li>
+            <strong>01 · JWKS &amp; CLAIM VALIDATION</strong>
+            <span>My Backend API validates the Cognito ID token signature against the User Pool JWKS endpoint and checks <code>iss</code>, <code>aud</code>, <code>token_use=id</code>, and <code>exp</code> before issuing a session.</span>
+          </li>
+          <li>
+            <strong>02 · SERVER-SIDE PROFILE GATE</strong>
+            <span>I enforce <code>profile_complete</code> inside API authorization middleware on protected routes instead of relying on the mobile UI to hide locked screens.</span>
+          </li>
+          <li>
+            <strong>03 · NO SECRETS ON DEVICE</strong>
+            <span>Both iOS and Android run OAuth 2.0 Authorization Code Flow with PKCE (S256) and registered redirect URIs, so no static client secret ships in the app binary.</span>
+          </li>
+          <li>
+            <strong>04 · PORTABLE IDENTITY ADAPTER</strong>
+            <span>Cognito verification sits behind a small identity adapter in the API, so adding Microsoft Entra ID or enterprise SSO later does not ripple through core routes.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION BAND -->
+    <section class="b-spotlight dark">
+      <div class="b-container b-spotlight-grid">
+        <div>
+          <div class="b-label">SYNDICATED ON LINKEDIN · CLOUD ARCHITECT JOURNEY</div>
+          <h2 class="b-display">Continue the discussion.</h2>
+          <p class="b-spotlight-lead">
+            I publish the full write-ups and diagrams here first, then share a shorter
+            summary on LinkedIn for discussion and feedback.
+          </p>
+          <div class="b-spotlight-actions">
+            <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Discuss on LinkedIn ↗</a>
+            <a class="b-btn b-btn-outline" href="adr.html">Browse all ADRs →</a>
+          </div>
+        </div>
+
+        <div class="b-spotlight-list">
+          <div class="b-spotlight-row">
+            <span class="b-mono">next adr</span>
+            <p><a class="b-inline-link" href="case-study-xai-shap.html">ADR-002: Fast SHAP Approximator with Gradient Boosting Surrogates</a></p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">also read</span>
+            <p><a class="b-inline-link" href="case-study-collision-avoidance.html">ADR-003: Neuroevolution for Vehicle Collision Avoidance</a></p>
+          </div>
+          <div class="b-spotlight-row">
+            <span class="b-mono">source</span>
+            <p>Diagram authored in draw.io and versioned alongside this record in the repository.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-footer dark">
+    <div class="b-container">
+      <div class="b-footer-bottom" style="padding-top:0">
+        <span>© 2026 Jovani Samuels · ADR-001</span>
+        <a class="b-accent-link" href="adr.html">← All Architecture Decision Records</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

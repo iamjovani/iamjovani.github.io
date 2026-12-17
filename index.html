@@ -76,6 +76,7 @@
           <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+          <span id="theme-label">Light</span>
         </button>
 
         <a class="b-btn b-btn-invert b-header-cta" href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
@@ -90,7 +91,7 @@
       <a href="#stack">Stack &amp; Creds</a>
       <a href="#cognito">LinkedIn Post #01</a>
       <a href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-      <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read AWS Cognito Post →</a>
+      <a class="b-btn b-btn-accent" href="adr-001-cognito-auth.html">Read ADR-001: AWS Cognito →</a>
     </div>
   </header>
 
@@ -115,9 +116,9 @@
 
           <p class="b-hero-lead">
             Software engineer documenting my cloud architect journey in public, starting
-            with my first LinkedIn post on
-            <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-inline-link">AWS Cognito</a>,
-            expanding into Azure, and sharing ADR-style architecture notes.
+            with my first ADR on
+            <a href="adr-001-cognito-auth.html" class="b-inline-link">Amazon Cognito (OAuth 2.0 + PKCE)</a>,
+            expanding into Azure, and publishing long-form architecture notes here first.
           </p>
 
           <!-- Chamfered Dark Command / Handle Slab -->
@@ -139,11 +140,11 @@
           </div>
 
           <div class="b-hero-ctas">
-            <a href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer" class="b-btn b-btn-accent">
-              Read AWS Cognito post <span aria-hidden="true">→</span>
+            <a href="adr-001-cognito-auth.html" class="b-btn b-btn-accent">
+              Read ADR-001: AWS Cognito <span aria-hidden="true">→</span>
             </a>
             <a href="adr.html" class="b-btn b-btn-outline">
-              View ADRs
+              All ADRs
             </a>
           </div>
         </div>
@@ -200,51 +201,51 @@
             <article id="tile-cognito" class="b-tile" data-rail="cognito">
               <div class="b-tile-left" style="background:#ff6ab5">
                 <div class="b-tile-top">
-                  <span class="b-tile-badge">LINKEDIN POST #01</span>
+                  <span class="b-tile-badge">ADR-001 · FULL WRITE-UP</span>
                   <h3 class="b-display">AWS Cognito</h3>
                   <div class="b-tile-replaces">
-                    <span>Replaces:</span> <s>Hand-rolled auth</s> · <s>Fragile token storage</s>
+                    <span>Replaces:</span> <s>Custom Apple/Google OAuth</s> · <s>Coupled IdP sessions</s>
                   </div>
                   <p>
-                    The opening post in my cloud architect journey on LinkedIn:
-                    using Amazon Cognito to handle user pools, identity flows,
-                    and secure authentication on AWS.
+                    Full architecture write-up and diagram: federating iOS and
+                    Android Apple/Google sign-in with Cognito (OAuth 2.0 + PKCE)
+                    while issuing app-owned sessions from the Backend API.
                   </p>
                 </div>
                 <div class="b-tile-bottom">
-                  <div class="b-tile-cmd"><span>$</span> lnkd.in/p/emW2G92r · aws-cognito</div>
-                  <a class="b-tile-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read AWS Cognito post on LinkedIn →</a>
+                  <div class="b-tile-cmd"><span>$</span> iamjovani.github.io/adr-001-cognito-auth.html</div>
+                  <a class="b-tile-link" href="adr-001-cognito-auth.html">Read full ADR-001 + diagram →</a>
                 </div>
               </div>
 
               <div class="b-tile-right">
                 <div class="b-tile-right-head">
-                  <h4>Reference auth flow</h4>
-                  <p>Managed identity boundary covered in Post #01</p>
+                  <h4>Reference member sign-in flow</h4>
+                  <p>Amazon Cognito (OAuth 2.0 + PKCE) + API session boundary</p>
                 </div>
                 <div class="b-arch-flow" aria-label="AWS Cognito authentication flow">
-                  <span class="b-arch-node">Client</span>
+                  <span class="b-arch-node">iOS / Android</span>
                   <span class="b-arch-arrow">→</span>
-                  <span class="b-arch-node is-accent">Cognito User Pool</span>
+                  <span class="b-arch-node is-accent">Cognito (PKCE)</span>
                   <span class="b-arch-arrow">→</span>
-                  <span class="b-arch-node">JWT (ID / Access)</span>
+                  <span class="b-arch-node">Apple / Google</span>
                   <span class="b-arch-arrow">→</span>
-                  <span class="b-arch-node">API Authorizer</span>
+                  <span class="b-arch-node">Backend API</span>
                   <span class="b-arch-arrow">→</span>
-                  <span class="b-arch-node">Scoped IAM</span>
+                  <span class="b-arch-node is-accent">App Session</span>
                 </div>
                 <div class="b-decision-list">
                   <div class="b-decision-row">
-                    <span class="b-decision-key">Problem</span>
-                    <span class="b-decision-val">Rolling custom password hashing, resets, and token rotation adds security risk early.</span>
+                    <span class="b-decision-key">Boundary</span>
+                    <span class="b-decision-val"><strong>Cognito handles Apple and Google.</strong> The Backend API verifies the ID token and issues the app's own session.</span>
                   </div>
                   <div class="b-decision-row">
-                    <span class="b-decision-key">Decision</span>
-                    <span class="b-decision-val"><strong>Offload auth to Amazon Cognito</strong> and validate short-lived JWTs at the API edge.</span>
+                    <span class="b-decision-key">Onboarding</span>
+                    <span class="b-decision-val">New social sign-ins pass a <code>Profile complete?</code> gate so core features stay locked until required details are saved.</span>
                   </div>
                   <div class="b-decision-row">
                     <span class="b-decision-key">Trade-off</span>
-                    <span class="b-decision-val">Faster security posture vs. learning Cognito token claims and user-pool config limits.</span>
+                    <span class="b-decision-val">Cleaner portability and session control vs. managing two token lifecycles (Cognito ID token + app session).</span>
                   </div>
                 </div>
               </div>
@@ -425,11 +426,11 @@
             and identity workflows.
           </p>
           <div class="b-spotlight-actions">
-            <a class="b-btn b-btn-accent" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">
-              Read Post #01 on LinkedIn <span aria-hidden="true">→</span>
+            <a class="b-btn b-btn-accent" href="adr-001-cognito-auth.html">
+              Read full ADR-001 <span aria-hidden="true">→</span>
             </a>
-            <a class="b-btn b-btn-outline" href="mailto:jovani.17@hotmail.com">
-              Email me
+            <a class="b-btn b-btn-outline" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">
+              LinkedIn post ↗
             </a>
           </div>
         </div>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADR-XXX: [Short Title] | Jovani Samuels</title>
+  <meta name="description" content="[One-sentence summary of the architectural problem and decision.]">
+  <meta name="author" content="Jovani Samuels">
+  <link rel="canonical" href="https://iamjovani.github.io/adr-xxx-slug.html">
+  <meta name="theme-color" content="#0D0A0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 52,0 64,12 64,64 0,64' fill='%230D0A0C'/%3E%3Ctext x='28' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23EAEAE8'%3EJ%3C/text%3E%3Crect x='43' y='36' width='9' height='9' fill='%23FF2E97'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ADR-XXX: [Short Title]">
+  <meta property="og:description" content="[One-sentence summary for LinkedIn/social link previews.]">
+  <meta property="og:url" content="https://iamjovani.github.io/adr-xxx-slug.html">
+  <meta property="og:image" content="https://iamjovani.github.io/images/adr/adr-xxx-diagram.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..100,400..900;1,75,800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="b-header">
+    <div class="b-container b-header-inner">
+      <div class="b-header-left">
+        <a class="b-brand" href="index.html" aria-label="Back to Jovani Samuels home">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="0,0 25,0 32,7 32,32 0,32" fill="rgb(var(--c-subtle))" stroke="rgb(var(--c-line-strong))" stroke-width="1.5"/>
+            <text x="13" y="22" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="rgb(var(--c-fg))">J</text>
+            <rect x="20" y="18" width="5" height="5" fill="rgb(var(--c-accent))"/>
+          </svg>
+          <span>iamjovani</span>
+        </a>
+
+        <nav class="b-nav" aria-label="ADR navigation">
+          <a href="adr.html">← All ADRs</a>
+          <a href="#diagram">Diagram</a>
+          <a href="#decision">Decision</a>
+          <a href="#tradeoffs">Trade-offs</a>
+          <a href="#security">Best Practices</a>
+        </nav>
+      </div>
+
+      <div class="b-header-right">
+        <button type="button" class="b-icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+
+        <a class="b-btn b-btn-invert b-header-cta" href="adr.html">All ADRs</a>
+        <button type="button" class="b-mobile-btn" id="mobile-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div class="b-mobile-drawer" id="mobile-drawer" hidden>
+      <a href="adr.html">← All ADRs</a>
+      <a href="#diagram">Diagram</a>
+      <a href="#decision">Decision</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#security">Best Practices</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="b-hero" style="padding:56px 0 64px">
+      <div class="b-container">
+        <div class="b-label" style="margin-bottom:14px">ADR-XXX · [DOMAIN] · [CLOUD PROVIDER]</div>
+        <h1 class="b-display b-hero-title" style="max-width:920px">
+          [Headline with one <span class="b-hero-fast">emphasized</span> word].
+        </h1>
+        <p class="b-hero-lead" style="max-width:720px">
+          [2-sentence executive summary for hiring managers and architects: what problem this solves and the core boundary.]
+        </p>
+
+        <div class="b-adr-meta" aria-label="ADR metadata">
+          <div class="b-adr-meta-item"><span>Record ID</span><strong>ADR-XXX</strong></div>
+          <div class="b-adr-meta-item"><span>Status</span><strong>Accepted</strong></div>
+          <div class="b-adr-meta-item"><span>Cloud</span><strong>AWS / Azure</strong></div>
+          <div class="b-adr-meta-item"><span>Domain</span><strong>[Identity / Compute / Data]</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section" id="diagram">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Context &amp; architecture diagram.</h2>
+          <p>[Describe the problem, constraints, and why a naive solution breaks down.]</p>
+        </div>
+
+        <figure class="b-diagram-figure">
+          <div class="b-diagram-stage">
+            <img src="images/adr/adr-xxx-diagram.png" alt="[Describe the diagram clearly for accessibility]">
+          </div>
+          <figcaption class="b-diagram-caption">
+            <span>Figure 1. [Short caption explaining what the diagram shows.]</span>
+            <a class="b-accent-link" href="images/adr/adr-xxx-diagram.png" target="_blank" rel="noopener noreferrer">Open full-size PNG ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="b-prose">
+          <div class="b-callout">
+            <div class="b-label">CORE ARCHITECTURAL PRINCIPLE</div>
+            <p><strong>[One bold sentence capturing the core rule or boundary.]</strong> [One supporting sentence.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section b-border-top" id="decision">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">The architectural decision.</h2>
+          <p>[Summarize the 3 main layers or boundaries in the design.]</p>
+        </div>
+
+        <div class="b-ruled-grid">
+          <div class="b-ruled-cell">
+            <div class="b-label">01 · [LAYER ONE]</div>
+            <ul>
+              <li><span class="b-ruled-name">[Component]</span><span class="b-ruled-desc">[What it owns and why.]</span></li>
+            </ul>
+          </div>
+          <div class="b-ruled-cell">
+            <div class="b-label">02 · [LAYER TWO]</div>
+            <ul>
+              <li><span class="b-ruled-name">[Component]</span><span class="b-ruled-desc">[What it owns and why.]</span></li>
+            </ul>
+          </div>
+          <div class="b-ruled-cell">
+            <div class="b-label">03 · [LAYER THREE]</div>
+            <ul>
+              <li><span class="b-ruled-name">[Component]</span><span class="b-ruled-desc">[What it owns and why.]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section b-border-top" id="tradeoffs">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">Alternatives &amp; trade-offs.</h2>
+          <p>[What options were considered, why this won, and what costs you accept.]</p>
+        </div>
+
+        <div class="b-tile">
+          <div class="b-tile-right" style="background:rgb(var(--c-canvas))">
+            <div class="b-tile-right-head">
+              <h4>Why I went with this</h4>
+              <p>[Advantages over the alternatives I rejected]</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">[Reason 1]</span>
+                <span class="b-decision-val">[First-person explanation of why I chose this.]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="b-tile-right">
+            <div class="b-tile-right-head">
+              <h4>Trade-offs I accepted</h4>
+              <p>[What this puts on my side of the boundary]</p>
+            </div>
+            <div class="b-decision-list">
+              <div class="b-decision-row">
+                <span class="b-decision-key">[Trade-off 1]</span>
+                <span class="b-decision-val">[First-person explanation of the trade-off I accepted.]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section b-border-top" id="security">
+      <div class="b-container">
+        <div class="b-section-header">
+          <h2 class="b-display">How I hardened it.</h2>
+          <p>[The controls I put in place around security, reliability, and cost.]</p>
+        </div>
+
+        <ul class="b-checklist">
+          <li><strong>01 · [CONTROL TITLE]</strong><span>[What I implemented and why.]</span></li>
+          <li><strong>02 · [CONTROL TITLE]</strong><span>[What I implemented and why.]</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b-footer dark">
+    <div class="b-container">
+      <div class="b-footer-bottom" style="padding-top:0">
+        <span>© 2026 Jovani Samuels · ADR-XXX</span>
+        <a class="b-accent-link" href="adr.html">← All Architecture Decision Records</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

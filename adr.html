@@ -47,6 +47,7 @@
           <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+          <span id="theme-label">Light</span>
         </button>
 
         <a class="b-btn b-btn-invert b-header-cta" href="images/Updated-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
@@ -93,10 +94,10 @@
             <tbody>
               <tr>
                 <td class="b-mono">ADR-001</td>
-                <td class="is-highlight-col"><strong>Managed Authentication with Amazon Cognito</strong></td>
+                <td class="is-highlight-col"><strong>Mobile Sign-In with Amazon Cognito (OAuth 2.0 + PKCE)</strong></td>
                 <td>AWS Identity</td>
                 <td><span class="b-status-pill b-status-live">Published</span></td>
-                <td><a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></td>
+                <td><a class="b-accent-link" href="adr-001-cognito-auth.html">Read ADR →</a></td>
               </tr>
               <tr>
                 <td class="b-mono">ADR-002</td>
@@ -119,11 +120,14 @@
         <div class="b-case-stack">
           <article class="b-case-card" style="padding:24px">
             <div class="b-case-head">
-              <strong>ADR-001: Managed Authentication with Amazon Cognito</strong>
-              <span>AWS Identity · LinkedIn Post #01</span>
+              <strong>ADR-001: Mobile Sign-In with Amazon Cognito (OAuth 2.0 + PKCE)</strong>
+              <span>AWS Identity · Diagram + Full Write-Up</span>
             </div>
-            <p>Offloaded user sign-in, password management, and JWT token issuance to Amazon Cognito instead of building custom auth, paired with scoped IAM boundaries at the API edge.</p>
-            <a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">Read full post on LinkedIn ↗</a>
+            <p>Federated Sign in with Apple and Google on iOS/Android via Amazon Cognito (OAuth 2.0 + PKCE), exchanging the ID token at the Backend API for an app-owned session token and enforcing a profile completion gate.</p>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:4px">
+              <a class="b-accent-link" href="adr-001-cognito-auth.html">Read full ADR-001 (with diagram) →</a>
+              <a class="b-accent-link" href="https://lnkd.in/p/emW2G92r" target="_blank" rel="noopener noreferrer">LinkedIn discussion ↗</a>
+            </div>
           </article>
 
           <article class="b-case-card" style="padding:24px">
